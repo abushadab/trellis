@@ -22,6 +22,7 @@ import yaml
 
 from .config import ConfigError, TrellisConfig, load_config
 from .paths import AGENT_NAMES, GITIGNORE_TEXT, Paths
+from .tools_path import resolve_executable
 
 
 class RenderError(Exception):
@@ -108,7 +109,7 @@ class RenderContext:
 
     @property
     def trellis_cmd(self) -> str:
-        return f"uv run --quiet --project {shlex.quote(str(self.server_dir))} trellis"
+        return f"{shlex.quote(resolve_executable('uv'))} run --quiet --project {shlex.quote(str(self.server_dir))} trellis"
 
     def with_escape(self, escape: Escape) -> RenderContext:
         clone = RenderContext(self.config, self.plugin_root, self.templates_root, escape)
@@ -609,7 +610,7 @@ def render_settings(agent: str, ctx: RenderContext, path: Path) -> bytes:
 def render_mcp_json(agent: str, ctx: RenderContext) -> bytes:
     servers: dict[str, Any] = {
         "trellis": {
-            "command": "uv",
+            "command": resolve_executable("uv"),
             "args": [
                 "run",
                 "--quiet",

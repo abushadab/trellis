@@ -22,6 +22,7 @@ from .chat_io import atomic_write_text
 from .claude_turn import launch_detached, process_alive, process_start_ticks, summarize_stream
 from .paths import Paths
 from .timeutil import now_iso
+from .tools_path import resolve_executable
 from .trust import TrustError, ensure_trusted, explain_failure, trust_roots
 from .workflow_common import file_lock
 
@@ -240,7 +241,7 @@ class SessionStore:
                 f"{cwd} does not exist; run `trellis render` (or /trellis:init) to create the agent roots"
             )
         pid, ticks = launch_detached(
-            self.claude_executable,
+            resolve_executable(self.claude_executable),
             prompt,
             cwd=cwd,
             session_id=record["session_id"],
