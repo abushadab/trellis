@@ -50,6 +50,6 @@ For review-driven revision:
 
 - The latest shared-chat message must be `Review ready:`, report `Status: needs_changes`, and contain a readable review path.
 - The review's `Review target` section must name a plan and a planner assignment that match the task identity in the direct prompt. It gives you the spec and the source bundle for the revision.
-- `Revision Round` must be `2` or `3`.
+- `Revision Round` must be `2`.
 
-If any check fails, stop and report it in your final reply, without appending to shared chat. For a `Revision Round` above `3`, say that Ben's plan review limit applies.
+If any check fails, stop and report it in your final reply, without appending to shared chat. For a `Revision Round` above `2`, say that Ben's plan review limit applies.

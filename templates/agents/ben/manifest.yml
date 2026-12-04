@@ -31,12 +31,12 @@ roles:
 # {{if:...}} block still counts as included. `serena` and `lookups` are an
 # {{if:serena}} / {{else}} pair, so both are listed and exactly one survives rendering.
 required_shared:
-  ben: [design-authority, material-risk, slice-size, writing]
+  ben: [design-authority, material-risk, slice-size, test-runs, writing]
   planner: [trellis-chat, communication, design-authority, host-resources, lookups, material-risk, plan-slice-checks, plan-validation-rules, serena, slice-size, writing]
   plan_reviewer: [trellis-chat, communication, host-resources, lookups, material-risk, plan-slice-checks, plan-validation-rules, serena, slice-size, writing]
-  implementation_engineer: [trellis-chat, communication, design-authority, lookups, serena, writing]
-  implementation_reviewer: [trellis-chat, communication, lookups, material-risk, serena, writing]
-  independent_final_validator: [trellis-chat, communication, lookups, serena, writing]
+  implementation_engineer: [trellis-chat, communication, design-authority, lookups, serena, test-runs, writing]
+  implementation_reviewer: [trellis-chat, communication, lookups, material-risk, serena, test-runs, writing]
+  independent_final_validator: [trellis-chat, communication, lookups, serena, test-runs, writing]
   investigator: [trellis-chat, communication, lookups, serena, writing]
 
 # Pointer sections the renderer appends (DESIGN section 4). Roles not listed get none.

@@ -37,6 +37,8 @@ When corrections repeat, check why. Keep a small, understood code or harness fix
 
 Send every plan to `plan_reviewer` unless it is simple and records implementation review `none`.
 
+A slice that touches no material risk (see `Material Risk`) and no security, permission, or data-safety criterion gets one plan-review round. When that review returns `needs_changes`, do not route a revision round. Put the findings into the Implementation Engineer's brief: a focused assignment that cites the plan and the review. Replan only when a finding shows new scope, a changed dependency, or an unresolved authority decision. Slices that touch material risk or such a criterion keep the full review loop, within the `Plan review limit`.
+
 When a plan or focused repair skips plan review, read `{{path:guidance:ben}}/planner/independent-evidence-gates.md` completely and check its classification yourself. Treat its implementation-review triggers as a minimum assurance floor. Send it to plan review anyway when, by your check, the implementation-review decision is `required`, a candidate adversarial runtime risk is material, or either classification remains uncertain.
 
 ### Confirmed Corrections
@@ -64,6 +66,7 @@ For a focused repair without a new plan, reuse the earlier passing plan review o
    - `needs_changes` is only for a confirmed defect that needs a tracked correction by the Implementation Engineer. Do not start an engineer round, after `needs_changes` or `blocked`, only to reword packet text, add command spelling, refresh metadata, or publish read-only evidence the reviewer can safely recover.
    - Before you route `challenge_required`, check that its challenge contract is complete and no bigger than the risk needs, as defined under `Adversarial Challenge Decision` in `{{path:agent_root:ben}}/.claude/agents/implementation_reviewer.md`.
    - Repeat a full review only when the correction meaningfully widens the implementation or invalidates earlier conclusions.
+   - At most 2 implementation-review rounds per slice. When round 2 still returns `needs_changes`, apply the plan review limit's rule: a bounded correction that touches no material risk, security, permission, or data-safety finding is fixed by the same Implementation Engineer and checked by you against the finding, then listed as an open point in the slice's result. Any other open finding stops the slice: end your turn with `Status: needs_decision` or `blocked` (see `Turn Status`).
 
 3. **Independent Final Validator**
    - Launch only from an Implementation Reviewer packet with `Status: challenge_required` and the complete adversarial challenge contract. A plan-time adversarial runtime candidate is only a risk signal. It does not authorize this route.

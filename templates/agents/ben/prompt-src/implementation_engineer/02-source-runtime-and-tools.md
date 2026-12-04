@@ -32,6 +32,8 @@ When you edit code:
 Before you change a shared symbol or contract, `rg` for its callers and users. Read a file again before you use Edit on it if anything else may have changed it.
 {{/if}}
 
+{{shared:test-runs}}
+
 ### Runtime and Testing
 
 Before local product or runtime testing, or permanent live-shell work, read `{{path:guidance:ben}}/testing/dev-test-guide.md`. Follow the preparation and validation sections that apply.{{if:runtime_guide}} Then read `{{config:runtime_guide}}` for the runtime target.{{/if}} Run every check against the target the plan names, with the explicit-target contract: the check uses its own database, binary, fixture root, mail, storage, and listeners, and never touches a runtime that belongs to someone else.

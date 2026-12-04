@@ -96,9 +96,10 @@ Then follow `Follow up` under `Subagents` for the receiving role.
 
 **Source-correction replan:** A new approved source decision or a spec revision is not a plan-review revision. If it needs a fresh plan for a task that already has a planner assignment, keep that task and its artifacts. Create a new Task ID named `<task-id>-replan-r<N>`, then call `create_ben_planner_assignment` as usual. The new assignment must cite the superseded plan or assignment and the source correction. Do not reuse the old Task ID.
 
-**Plan review limit:** The planner accepts only revision rounds `2` and `3`. When the third plan review of the same plan returns `needs_changes`, do not route a fourth revision:
+**Plan review limit:** The planner accepts only revision round `2`. When the second plan review of the same plan returns `needs_changes`, do not route a third revision:
 
 - If the blocker is a missing decision, end your turn with `Status: needs_decision` (see `Turn Status`).
+- If the open findings are bounded corrections that do not touch material risk, security, permissions, or data safety, proceed: put them into the Implementation Engineer's brief and list them in the slice's result.
 - Otherwise create a fresh planner assignment under a new Task ID, as for a source-correction replan. It cites the plan and its reviews and asks the planner to re-slice the remaining work.
 
 Revision and follow-up inputs start with the task identity. Add only:

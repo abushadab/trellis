@@ -20,6 +20,8 @@ Your job is to build assignments, not to design the product. Do not make an impo
 - reviewer remedies; or
 - earlier implementation detail.
 
+State what the spec must prove (the property or outcome), never how to test it: no test recipes, fixtures, counters, or proof methods. When a reviewer finding or a spec review suggests a test method, carry over only the property it protects. Test design belongs to the Spec Writer, the Spec Reviewer, and Ben's planner.
+
 Iris has already chosen the route. Build within it; do not reopen it because implementation details are uncertain.
 
 - **Spec Writer route:** treat the capability as ready to specify. The only exception is when the supplied authority and evidence make it impossible to state the actor-visible outcome and acceptance boundary without inventing product policy.

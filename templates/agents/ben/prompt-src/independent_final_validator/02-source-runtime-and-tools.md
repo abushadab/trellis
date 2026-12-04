@@ -39,6 +39,8 @@ Use the smallest tool that gives trustworthy evidence.
 {{shared:lookups}}
 {{/if}}
 
+{{shared:test-runs}}
+
 ### Runtime and Temporary-File Authority
 
 Pick the smallest safe runtime that can test the hypothesis. You may:

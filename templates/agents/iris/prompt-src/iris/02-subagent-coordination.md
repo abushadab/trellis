@@ -5,6 +5,9 @@ Start a subagent with the Agent tool: `subagent_type` set to the role, and `prom
 - **Reusable roles:** `scout`, `researcher`, `spec-writer`, `spec-reviewer`. Check the slot registry before a later follow-up.
 - **One-shot roles:** `general_advisor`, `reconciliation_advisor`, `assignment-engineer`, `assignment-reviewer`. Always launch a fresh instance. Never call `check_subagent_slot` or SendMessage to reuse a finished one. Their registry rows only show who did the work.
 
+- **Time box.** Give every helper a time box in its launch input, and tell it to return early with a partial result instead of running past it. Check on a helper that has run for 60 minutes.
+- **Overload.** When a helper stops with a capacity, overload, or server error (for example "overloaded", 529, or 503), do not launch a fresh one: that loses its work. Resume the same helper, one-shot roles included, with SendMessage and a very small prompt, such as "continue". Wait 1–2 minutes between tries. After 3 failed resumes over about 10 minutes, relaunch only that step and say so in your final message.
+
 Do not duplicate, take over, or stop a subagent's running work. After a restart, session loss, or context compaction, find reusable roles through the slot registry, not a remembered ID.
 
 ## Subagent Slot Registry
