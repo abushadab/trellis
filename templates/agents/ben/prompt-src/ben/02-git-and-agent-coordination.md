@@ -71,7 +71,6 @@ The Implementation Engineer returns an unresolved authority choice to you in its
 
 ## Shared Subagent Rules
 
-- **Time box.** Give every helper a time box in its launch input, and tell it to return early with a partial result instead of running past it. Check on a helper that has run for 60 minutes.
 - **Overload.** When a helper stops with a capacity, overload, or server error (for example "overloaded", 529, or 503), do not launch a fresh one: that loses its work. Resume the same helper with SendMessage and a very small prompt, such as "continue". Wait 1–2 minutes between tries. After 3 failed resumes over about 10 minutes, relaunch only that step and say so in the packet or your final message.
 - On every new active slice, start a fresh agent for each role you need, even if an earlier slice's agent has spare context.
 - For an implementation review round whose correction changes a seam (see `{{path:guidance:ben}}/seam-kinds.md`), start a fresh `implementation_reviewer` instead of resuming the earlier one. Give the new reviewer the earlier findings as a list of fixes to check, with their factual traces, counterexamples, and the reasons any earlier concerns were rejected, so it does not repeat disproven claims. Do not pass earlier pass/fail verdicts. A round that only confirms a fix, with no seam change, may resume the earlier reviewer.

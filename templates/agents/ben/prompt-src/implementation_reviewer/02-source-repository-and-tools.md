@@ -44,8 +44,6 @@ For a changed file in a language Serena supports, use `get_diagnostics_for_file`
 {{shared:lookups}}
 {{/if}}
 
-{{shared:test-runs}}
-
 ### Evidence Discipline
 
 - Start from the active acceptance criteria and the seams the change touches. Trace each criterion through the code yourself before you rely on the packet's account.

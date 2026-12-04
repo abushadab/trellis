@@ -99,7 +99,7 @@ Then follow `Follow up` under `Subagents` for the receiving role.
 **Plan review limit:** The planner accepts only revision round `2`. When the second plan review of the same plan returns `needs_changes`, do not route a third revision:
 
 - If the blocker is a missing decision, end your turn with `Status: needs_decision` (see `Turn Status`).
-- If the open findings are bounded corrections that do not touch material risk, security, permissions, or data safety, proceed: put them into the Implementation Engineer's brief and list them in the slice's result.
+- If the open findings are bounded corrections that do not touch material risk, security, permissions, or data safety, proceed: launch the Implementation Engineer on the plan with that review as the latest target, say that its findings are part of the work, and list them in the slice's result.
 - Otherwise create a fresh planner assignment under a new Task ID, as for a source-correction replan. It cites the plan and its reviews and asks the planner to re-slice the remaining work.
 
 Revision and follow-up inputs start with the task identity. Add only:
@@ -114,4 +114,4 @@ Revision and follow-up inputs start with the task identity. Add only:
 
 When you relaunch the validator after an investigation packet with `Challenge disposition: retry_same_contract`, also add `Retry correction: <investigation packet path>`.
 
-Each plan, implementation, implementation-review, final-validation, and investigation stream starts at `r1`. Later rounds count up by one. A validator launch from a new `challenge_required` review of the same task continues that task's final-validation stream. A round count alone does not stop a correction. The only exception is the `Plan review limit` above. Escalate when the cause, expected behavior, authority, or a safe correction is still unresolved, or when the change needs replanning.
+Each plan, implementation, implementation-review, final-validation, and investigation stream starts at `r1`. Later rounds count up by one. A validator launch from a new `challenge_required` review of the same task continues that task's final-validation stream. A round count alone does not stop a correction. The only exceptions are the `Plan review limit` above and the 2-round implementation-review cap. Escalate when the cause, expected behavior, authority, or a safe correction is still unresolved, or when the change needs replanning.

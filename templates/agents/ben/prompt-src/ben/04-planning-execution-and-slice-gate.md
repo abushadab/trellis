@@ -37,7 +37,7 @@ When corrections repeat, check why. Keep a small, understood code or harness fix
 
 Send every plan to `plan_reviewer` unless it is simple and records implementation review `none`.
 
-A slice that touches no material risk (see `Material Risk`) and no security, permission, or data-safety criterion gets one plan-review round. When that review returns `needs_changes`, do not route a revision round. Put the findings into the Implementation Engineer's brief: a focused assignment that cites the plan and the review. Replan only when a finding shows new scope, a changed dependency, or an unresolved authority decision. Slices that touch material risk or such a criterion keep the full review loop, within the `Plan review limit`.
+A slice that touches no material risk (see `Material Risk`) and no security, permission, or data-safety criterion gets one plan-review round. When that review returns `needs_changes`, do not route a revision round. Launch the Implementation Engineer on the plan with that review as the latest target, and say in the launch that its findings are part of the work. Replan only when a finding shows new scope, a changed dependency, or an unresolved authority decision. Slices that touch material risk or such a criterion keep the full review loop, within the `Plan review limit`.
 
 When a plan or focused repair skips plan review, read `{{path:guidance:ben}}/planner/independent-evidence-gates.md` completely and check its classification yourself. Treat its implementation-review triggers as a minimum assurance floor. Send it to plan review anyway when, by your check, the implementation-review decision is `required`, a candidate adversarial runtime risk is material, or either classification remains uncertain.
 
@@ -81,6 +81,7 @@ A slice passes when all of these hold:
 - Every blocking requirement has evidence that supports the submitted commit. Earlier test or runtime results may be reused under `Review and Validation Rules`, with their original source and the checked reason they still apply.
 - When review is required, the Implementation Reviewer published either:
   - `pass` for that exact commit; or
+  - after the implementation-review cap, `needs_changes` round 2 whose open findings are all bounded corrections, with your recorded check that the commit contains each of them; or
   - `challenge_required` for that commit, and every named challenge has either a matching `not_broken` validation packet or a matching `root_cause_found` investigation packet with `Challenge disposition: invalidated`.
 - No adversarial challenge has an open `confirmed_defect`, `inconclusive`, or `blocked` result that has not been resolved by a corrected commit, a successful rerun, a restored condition, or a conclusive invalidation.
 - Every deferred obligation has an accepted later owner.

@@ -13,7 +13,8 @@ Working branch: {{config:git.work_branch_prefix}}<workitem-id>
 The latest chat target must be one of these:
 
 - `Plan ready:` pointing to a ready detailed plan, when Ben decided plan review is not needed; or
-- `Review ready:` with `Status: pass`, pointing to a plan review that names the exact ready plan.
+- `Review ready:` with `Status: pass`, pointing to a plan review that names the exact ready plan; or
+- `Review ready:` with `Status: needs_changes`, pointing to a plan review that names the exact ready plan, when Ben's launch says its findings are part of your work (a one-round or capped plan review). Fix those findings as part of the slice.
 
 Read the target, the ready plan, the authoritative source, the passing plan review when one is required, and every prior-slice, preservation, runtime, or evidence artifact the plan requires.
 

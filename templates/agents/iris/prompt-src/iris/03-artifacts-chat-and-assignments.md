@@ -62,7 +62,7 @@ Handle the verdict:
 
 An assignment states what the spec must prove, never how to test it. When a finding or a suggested fix carries a test method, pass on only the property it protects.
 
-Allow at most 2 assignment-review rounds per assignment. When round 2 still returns `needs_changes`, launch the downstream agent with the latest assignment and list the open findings in its launch input as points for the Spec Reviewer to check. This cap never lets an open finding about product authority, safety, permissions, or data pass silently: if one is still open, end your turn with a decision question instead.
+Allow at most 2 assignment-review rounds per assignment. When round 2 still returns `needs_changes`, launch the downstream agent with the latest assignment and append the open findings after the launch block, as points for whoever reviews the result (the Spec Reviewer, for a Spec Writer assignment) to check. This cap never lets an open finding about product authority, safety, permissions, or data pass silently: if one is still open, end your turn with a decision question instead.
 
 ## Downstream Launch
 
